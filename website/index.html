@@ -3,382 +3,302 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Battery SOS for Mac — V2</title>
+    <title>Battery SOS for Mac</title>
     <meta
       name="description"
-      content="Battery SOS is the tiny Mac app that warns you before your laptop dies, so your work doesn’t go with it."
+      content="You dismiss Apple’s polite 10% battery notice, keep working, and 20 minutes later the Mac goes black. Battery SOS takes over the screen and refuses to be ignored."
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="ambient ambient-1"></div>
-    <div class="ambient ambient-2"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="scroll-header" id="scroll-header" aria-hidden="true">
-      <div class="scroll-header-inner">
-        <a class="button primary scroll-header-cta" href="/downloads/battery-sos-macos.dmg">Download</a>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Battery SOS
+        </a>
+        <nav class="nav-links" aria-label="Page">
+          <a href="#install">Install</a>
+          <a href="#modes">Modes</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button primary nav-download" href="/downloads/battery-sos-macos.dmg">Download</a>
       </div>
     </header>
 
-    <main class="shell">
-      <section class="hero card" id="hero-section">
-        <div class="eyebrow">Battery SOS for Mac</div>
-        <div class="hero-grid">
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-grid">
           <div class="hero-copy">
-            <h1>Your Mac whispers.<br /><span class="hero-pulse-text">Battery SOS</span> has the decency to yell.</h1>
+            <p class="kicker">For Mac</p>
+            <h1>You closed the 10% warning. Then the Mac went black.</h1>
             <p class="lede">
-              Battery SOS is a tiny Mac app that warns you before your laptop dies,
-              so you can plug in before your screen goes black and your unsaved work
-              ascends into the heavens.
+              You dismiss Apple’s polite little 10% battery notification, keep
+              working, and 20 minutes later your Mac goes black on you.
             </p>
-
+            <p class="payoff">
+              Battery SOS takes over the screen and refuses to be ignored.
+            </p>
             <div class="cta-row">
               <a class="button primary" href="/downloads/battery-sos-macos.dmg">Download for Mac</a>
-              <a class="button ghost" href="#why">Why this exists</a>
+              <a class="button ghost" href="#install">Install in one minute</a>
             </div>
-
-            <ul class="trust-row">
-              <li>Apple signed + notarized</li>
-              <li>Set your own warning level</li>
-              <li>Built for people who like finishing their work</li>
-            </ul>
+            <p class="hero-note">Free low-battery warning. Pro modes are $2.99 once.</p>
           </div>
 
-          <aside class="mock-card">
-            <div class="mock-top">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="mock-body">
-              <p class="mock-label">BATTERY SOS</p>
-              <h3>Hey genius, you’ve got 9% left.</h3>
-              <p>
-                Plug in now, save your tabs, save your dignity, and avoid becoming a
-                cautionary tale.
-              </p>
-              <div class="mock-meter">
-                <div class="mock-meter-fill"></div>
-              </div>
-              <div class="mock-actions">
-                <span>Dismiss</span>
-                <span class="accent">Open Settings</span>
-              </div>
+          <aside class="alert-stage" aria-label="Default Warning preview">
+            <div class="alert-screen">
+              <p class="alert-kicker">BATTERY SOS</p>
+              <p class="alert-line">I AM GOING TO DIE IF YOU DON’T PLUG ME IN NOW!</p>
+              <p class="alert-sub">Full screen. Every display. Plug in, or hit Esc.</p>
             </div>
           </aside>
         </div>
       </section>
 
-      <section class="strip">
-        <p>
-          For writers, builders, tab hoarders, caffeine-fueled gremlins, and anyone
-          who has ever said, “I’ll plug it in in a second” right before disaster.
-        </p>
+      <section class="section" id="install">
+        <div class="wrap">
+          <p class="kicker">One minute</p>
+          <h2>Download. Install. Done.</h2>
+          <ol class="steps">
+            <li>
+              <span>1</span>
+              <div>
+                <h3>Download</h3>
+                <p>Grab the DMG. No account required for the free warning.</p>
+              </div>
+            </li>
+            <li>
+              <span>2</span>
+              <div>
+                <h3>Install</h3>
+                <p>Open the disk image and drag Battery SOS into Applications.</p>
+              </div>
+            </li>
+            <li>
+              <span>3</span>
+              <div>
+                <h3>Open it</h3>
+                <p>Launch the app. A menu bar icon appears. That’s the whole setup.</p>
+              </div>
+            </li>
+            <li>
+              <span>4</span>
+              <div>
+                <h3>Keep working</h3>
+                <p>When the battery hits your warning level, the screen takeover fires.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="cta-row">
+            <a class="button primary" href="/downloads/battery-sos-macos.dmg">Download Battery SOS</a>
+          </div>
+        </div>
       </section>
 
-      <section class="card" id="why">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">The problem</p>
-            <h2>macOS gives low-battery warnings. They’re just weirdly easy to ignore.</h2>
-          </div>
+      <section class="section section-alt" id="modes">
+        <div class="wrap">
+          <p class="kicker">Alert modes</p>
+          <h2>The free yell. Or a louder costume.</h2>
           <p class="section-copy">
-            Battery SOS exists for one reason: to make the warning impossible to miss
-            before your computer rage-quits the relationship.
+            Default Warning is free. The other five modes are Pro.
+            Hover or tap a mode to preview it.
           </p>
-        </div>
 
-        <div class="three-up">
-          <article>
-            <h3>More obvious</h3>
-            <p>
-              A clearer, more intentional warning when your battery drops below the level
-              you choose.
-            </p>
-          </article>
-          <article>
-            <h3>More customizable</h3>
-            <p>
-              Set the threshold that matches how you work — whether you’re cautious at
-              20% or reckless at 7%.
-            </p>
-          </article>
-          <article>
-            <h3>More merciful</h3>
-            <p>
-              Prevent the stupid kind of interruption: lost edits, broken flow, and that
-              tiny funeral in your soul when the screen goes dark.
-            </p>
-          </article>
-        </div>
-      </section>
+          <div class="modes-showcase">
+            <div class="modes-list" role="listbox" aria-label="Battery SOS modes">
+              <button class="mode-item is-active" type="button" data-mode="default" aria-selected="true">
+                <span class="mode-item-name">Default Warning</span>
+                <span class="mode-item-sub">Free · pulsing red takeover</span>
+              </button>
+              <button class="mode-item" type="button" data-mode="vitals" aria-selected="false">
+                <span class="mode-item-name">Vitals Monitor</span>
+                <span class="mode-item-sub">Pro · EKG, then flatline</span>
+              </button>
+              <button class="mode-item" type="button" data-mode="selfdestruct" aria-selected="false">
+                <span class="mode-item-name">Self-Destruct</span>
+                <span class="mode-item-sub">Pro · countdown lockdown</span>
+              </button>
+              <button class="mode-item" type="button" data-mode="reactor" aria-selected="false">
+                <span class="mode-item-name">Reactor Meltdown</span>
+                <span class="mode-item-sub">Pro · containment failing</span>
+              </button>
+              <button class="mode-item" type="button" data-mode="starship" aria-selected="false">
+                <span class="mode-item-name">Starship Life Support</span>
+                <span class="mode-item-sub">Pro · oxygen and power critical</span>
+              </button>
+              <button class="mode-item" type="button" data-mode="matrix" aria-selected="false">
+                <span class="mode-item-name">Matrix</span>
+                <span class="mode-item-sub">Pro · terminal panic</span>
+              </button>
+            </div>
 
-      <section class="card" id="modes">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Alert Modes</p>
-            <h2>Pick your flavor of panic.</h2>
-          </div>
-          <p class="section-copy">
-            Hover a mode on the left to preview the kind of alert screen Battery SOS will show.
-          </p>
-        </div>
-
-        <div class="modes-showcase" id="modes-showcase">
-          <div class="modes-list" role="listbox" aria-label="Battery SOS modes">
-            <button class="mode-item is-active" data-mode="matrix">
-              <span class="mode-item-name">Matrix</span>
-              <span class="mode-item-sub">Cyber terminal panic</span>
-            </button>
-            <button class="mode-item" data-mode="vitals">
-              <span class="mode-item-name">Vitals Monitor</span>
-              <span class="mode-item-sub">EKG + flatline pressure</span>
-            </button>
-            <button class="mode-item" data-mode="mission">
-              <span class="mode-item-name">Mission Impossible</span>
-              <span class="mode-item-sub">Countdown intensity</span>
-            </button>
-            <button class="mode-item" data-mode="starship">
-              <span class="mode-item-name">Starship</span>
-              <span class="mode-item-sub">Life support critical</span>
-            </button>
-            <button class="mode-item" data-mode="reactor">
-              <span class="mode-item-name">Nuclear Reactor</span>
-              <span class="mode-item-sub">Meltdown warning mode</span>
-            </button>
-          </div>
-
-          <aside class="mode-preview mode-matrix" id="mode-preview" aria-live="polite">
-            <div id="mode-preview-content"></div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="section-head compact">
-          <div>
-            <p class="eyebrow">How it works</p>
-            <h2>Simple app. One job. Zero nonsense.</h2>
-          </div>
-        </div>
-
-        <div class="steps">
-          <div class="step">
-            <span class="step-num">1</span>
-            <div>
-              <h3>Install it</h3>
-              <p>Drag Battery SOS into Applications like the civilized Mac user you pretend to be.</p>
+            <div class="mode-preview" id="mode-preview" aria-live="polite">
+              <article class="preview-panel preview-default is-visible" data-preview="default">
+                <p class="preview-kicker">Free · Default Warning</p>
+                <h3>BATTERY SOS</h3>
+                <p>I AM GOING TO DIE IF YOU DON’T PLUG ME IN NOW!</p>
+              </article>
+              <article class="preview-panel preview-vitals" data-preview="vitals" hidden>
+                <p class="preview-kicker">Pro · Vitals Monitor</p>
+                <h3>PATIENT POWER STATUS // CRITICAL</h3>
+                <p>HEART RATE COLLAPSING // CONNECT CHARGER NOW</p>
+                <div class="ekg-strip" aria-hidden="true">
+                  <svg class="ekg-svg" viewBox="0 0 300 60" preserveAspectRatio="none">
+                    <polyline points="0,38 30,38 50,38 64,34 72,42 84,14 96,52 110,26 126,38 164,38 178,34 188,44 200,18 214,50 228,28 244,38 300,38" />
+                  </svg>
+                </div>
+              </article>
+              <article class="preview-panel preview-selfdestruct" data-preview="selfdestruct" hidden>
+                <p class="preview-kicker">Pro · Self-Destruct</p>
+                <h3>SELF-DESTRUCT SEQUENCE INITIATED</h3>
+                <p>ATTACH DEVICE TO POWER TO ABORT EMERGENCY LOCKDOWN.</p>
+                <p class="preview-count">04</p>
+              </article>
+              <article class="preview-panel preview-reactor" data-preview="reactor" hidden>
+                <p class="preview-kicker">Pro · Reactor Meltdown</p>
+                <h3>RUNAWAY REACTION DETECTED</h3>
+                <p>CORE TEMP 1540C · CONTAINMENT 11%</p>
+                <div class="containment-bar" aria-hidden="true"><span></span></div>
+              </article>
+              <article class="preview-panel preview-starship" data-preview="starship" hidden>
+                <p class="preview-kicker">Pro · Starship Life Support</p>
+                <h3>CRITICAL LIFE SUPPORT FAILURE</h3>
+                <p>OXYGEN RESERVE 18% · ROUTE AUX POWER NOW</p>
+              </article>
+              <article class="preview-panel preview-matrix" data-preview="matrix" hidden>
+                <p class="preview-kicker">Pro · Matrix</p>
+                <h3>POWER SOURCE ANOMALY</h3>
+                <p class="matrix-lines">010101001011001010101110<br />001100101101001110010111<br />CONNECT CHARGER</p>
+              </article>
             </div>
           </div>
-          <div class="step">
-            <span class="step-num">2</span>
-            <div>
-              <h3>Pick your panic point</h3>
-              <p>Choose the battery percentage where you want the alert to fire.</p>
-            </div>
-          </div>
-          <div class="step">
-            <span class="step-num">3</span>
-            <div>
-              <h3>Stay ahead of the crash</h3>
-              <p>Get the warning, grab a charger, keep working, and feel smug about your foresight.</p>
-            </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="wrap">
+          <p class="kicker">Pricing</p>
+          <h2>The warning is free. The drama is $2.99.</h2>
+          <div class="price-grid">
+            <article class="price-card">
+              <p class="price-label">Free</p>
+              <p class="price-amount">$0</p>
+              <p class="price-note">The core low-battery warning.</p>
+              <ul>
+                <li>Default Warning full-screen alert</li>
+                <li>Pick a warning level from 1% to 10%</li>
+                <li>Sound effects, with a mute toggle</li>
+                <li>Start at Login on macOS 13+</li>
+                <li>Test SOS from the menu bar</li>
+              </ul>
+              <a class="button primary" href="/downloads/battery-sos-macos.dmg">Download free</a>
+            </article>
+            <article class="price-card price-card-pro">
+              <p class="price-label">Pro</p>
+              <p class="price-amount">$2.99 <span>one-time</span></p>
+              <p class="price-note">Unlocks the extra modes on this Mac.</p>
+              <ul>
+                <li>Vitals Monitor</li>
+                <li>Self-Destruct</li>
+                <li>Reactor Meltdown</li>
+                <li>Starship Life Support</li>
+                <li>Matrix</li>
+              </ul>
+              <p class="price-how">Buy inside the app: Settings → Unlock Pro. Then paste the license key.</p>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="card emphasis">
-        <div class="section-head compact">
-          <div>
-            <p class="eyebrow">What you’re really buying</p>
-            <h2>Not a battery app. A continuity app.</h2>
+      <section class="section section-alt" id="trust">
+        <div class="wrap">
+          <p class="kicker">Trust</p>
+          <h2>Signed, notarized, checksummed.</h2>
+          <div class="trust-grid">
+            <article>
+              <h3>Apple signed</h3>
+              <p>Release builds are Developer ID signed and notarized, so Gatekeeper can verify the app.</p>
+            </article>
+            <article>
+              <h3>SHA-256</h3>
+              <p>Compare the DMG against the published checksum before you open it.</p>
+            </article>
+            <article>
+              <h3>Local warning</h3>
+              <p>The free alert watches battery state on your Mac. Pro checkout is the paid path.</p>
+            </article>
           </div>
-          <p class="section-copy">
-            Battery SOS helps you keep your train of thought, your unsaved work, and your
-            afternoon from getting body-slammed by a preventable shutdown.
-          </p>
-        </div>
-
-        <div class="quote-grid">
-          <blockquote>
-            “This is for the person with 37 tabs open, a half-written email, a doc they forgot to save, and exactly zero interest in learning a lesson the hard way.”
-          </blockquote>
-          <div class="mini-list">
-            <p>Good for:</p>
-            <ul>
-              <li>Writing sessions</li>
-              <li>Client calls</li>
-              <li>Editing marathons</li>
-              <li>Airport work sprints</li>
-              <li>Living on vibes and 11% battery</li>
-            </ul>
+          <div class="download-box">
+            <a class="button primary" href="/downloads/battery-sos-macos.dmg">Download battery-sos-macos.dmg</a>
+            <p>
+              Verify:
+              <a href="/downloads/battery-sos-macos.dmg.sha256">battery-sos-macos.dmg.sha256</a>
+            </p>
           </div>
         </div>
       </section>
 
-      <section class="card faq">
-        <div class="section-head compact">
-          <div>
-            <p class="eyebrow">Trust</p>
-            <h2>No mystery meat.</h2>
-          </div>
-        </div>
-
-        <div class="faq-grid">
-          <article>
-            <h3>Is it legit?</h3>
-            <p>Yep. Apple Developer ID signed + notarized.</p>
-          </article>
-          <article>
-            <h3>Do I need to think hard?</h3>
-            <p>No. Install it, set the threshold once, and let the app be louder than your denial.</p>
-          </article>
-          <article>
-            <h3>Can I verify the file?</h3>
-            <p>Also yes. SHA256 checksum is included for the delightfully paranoid.</p>
-          </article>
-        </div>
-
-        <div class="download-box">
-          <a class="button primary" href="/downloads/battery-sos-macos.dmg">Download Battery SOS</a>
-          <div class="download-links">
-            <a href="/downloads/battery-sos-macos.dmg">battery-sos-macos.dmg</a>
-            <a href="/downloads/battery-sos-macos.dmg.sha256">battery-sos-macos.dmg.sha256</a>
+      <section class="section" id="faq">
+        <div class="wrap">
+          <p class="kicker">FAQ</p>
+          <h2>Short answers.</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>What does the free app actually do?</summary>
+              <p>It sits in the menu bar and throws a full-screen Default Warning when the battery drops to your chosen level, from 1% to 10%. Default is 1%.</p>
+            </details>
+            <details>
+              <summary>Can I dismiss the alert?</summary>
+              <p>Yes. Plug in, click the X, or press Esc. If you dismiss it and keep draining, it stays down until the battery recovers above the warning level or you connect power.</p>
+            </details>
+            <details>
+              <summary>What does Pro unlock?</summary>
+              <p>Five extra modes: Vitals Monitor, Self-Destruct, Reactor Meltdown, Starship Life Support, and Matrix. $2.99 one-time. Purchase from Settings → Unlock Pro in the app.</p>
+            </details>
+            <details>
+              <summary>What Macs does it run on?</summary>
+              <p>Apple Silicon Macs running macOS 13 or later.</p>
+            </details>
+            <details>
+              <summary>How do I verify the download?</summary>
+              <p>Download the DMG and the <a href="/downloads/battery-sos-macos.dmg.sha256">SHA-256 file</a>, then compare hashes in Terminal with <code>shasum -a 256 battery-sos-macos.dmg</code>.</p>
+            </details>
           </div>
         </div>
       </section>
     </main>
 
-    <script>
-      const MODE_CONTENT = {
-        matrix: {
-          className: 'mode-matrix',
-          html: `
-            <p class="mode-preview-kicker">Preview — Matrix</p>
-            <h3>MATRIX PROCESS LOOP DETECTED</h3>
-            <p class="mode-preview-sub">POWER SOURCE ANOMALY // CONNECT CHARGER</p>
-            <div class="mode-screen-grid matrix-screen">
-              <div class="mode-screen-lines">010101001011001010101110<br/>001100101101001110010111<br/>111001001010101001011001</div>
-              <div class="mode-screen-counter">009873</div>
-            </div>
-          `
-        },
-        vitals: {
-          className: 'mode-vitals',
-          html: `
-            <p class="mode-preview-kicker">Preview — Vitals Monitor</p>
-            <h3>PATIENT POWER STATUS // CRITICAL</h3>
-            <p class="mode-preview-sub">HEART RATE COLLAPSING // CONNECT CHARGER NOW</p>
-            <div class="mode-screen-grid vitals-screen">
-              <div class="ekg-strip">
-                <svg class="ekg-svg" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,38 30,38 50,38 64,34 72,42 84,14 96,52 110,26 126,38 164,38 178,34 188,44 200,18 214,50 228,28 244,38 300,38" />
-                </svg>
-              </div>
-              <div class="vitals-metrics">
-                <div>HEART RATE <strong>32</strong></div>
-                <div>OXYGEN <strong>84%</strong></div>
-                <div>BATTERY <strong>7%</strong></div>
-              </div>
-            </div>
-          `
-        },
-        mission: {
-          className: 'mode-mission',
-          html: `
-            <p class="mode-preview-kicker">Preview — Mission Impossible</p>
-            <h3>SELF-DESTRUCT SEQUENCE INITIATED...</h3>
-            <p class="mode-preview-sub">THIS MESSAGE WILL SELF-DESTRUCT IN 4 SECONDS</p>
-            <div class="mode-screen-grid mission-screen">
-              <div class="mode-screen-badge">CLASSIFIED</div>
-              <div class="mode-screen-counter">04</div>
-              <div class="mode-screen-foot">ATTACH DEVICE TO POWER TO ABORT EMERGENCY LOCKDOWN.</div>
-            </div>
-          `
-        },
-        starship: {
-          className: 'mode-starship',
-          html: `
-            <p class="mode-preview-kicker">Preview — Starship</p>
-            <h3>STARSHIP LIFE SUPPORT // LONG-RANGE HUD</h3>
-            <p class="mode-preview-sub">CRITICAL LIFE SUPPORT FAILURE</p>
-            <div class="mode-screen-grid starship-screen">
-              <div class="radar-wrap">
-                <div class="radar-ring r1"></div>
-                <div class="radar-ring r2"></div>
-                <div class="radar-ring r3"></div>
-                <div class="radar-sweep"></div>
-              </div>
-              <div>OXYGEN RESERVE <strong>18%</strong></div>
-              <div>POWER CELLS <strong>2</strong></div>
-              <div>HAB STABILITY <strong>29%</strong></div>
-              <div class="mode-screen-foot">ROUTE AUX POWER NOW // CONNECT CHARGER</div>
-            </div>
-          `
-        },
-        reactor: {
-          className: 'mode-reactor',
-          html: `
-            <p class="mode-preview-kicker">Preview — Reactor</p>
-            <h3>REACTOR CONTROL // CONTAINMENT GRID</h3>
-            <p class="mode-preview-sub">RUNAWAY REACTION DETECTED</p>
-            <div class="mode-screen-grid reactor-screen">
-              <div>CORE TEMP <strong>1540C</strong></div>
-              <div>PRESSURE <strong>244%</strong></div>
-              <div>CONTAINMENT <strong>11%</strong></div>
-              <div class="containment-bar"><span></span></div>
-              <div class="mode-screen-foot">CONTAINMENT BREACH IN 2</div>
-            </div>
-          `
-        }
-      };
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-brand">Battery SOS</p>
+          <p>A full-screen low-battery alert for Mac.</p>
+        </div>
+        <div>
+          <p class="footer-label">Support</p>
+          <a href="/support.html">Help</a>
+          <a href="mailto:support@batterysos.app">support@batterysos.app</a>
+        </div>
+        <div>
+          <p class="footer-label">Legal</p>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </div>
+        <div>
+          <p class="footer-label">Download</p>
+          <a href="/downloads/battery-sos-macos.dmg">battery-sos-macos.dmg</a>
+          <a href="/downloads/battery-sos-macos.dmg.sha256">SHA-256 checksum</a>
+        </div>
+      </div>
+    </footer>
 
-      const buttons = [...document.querySelectorAll('.mode-item')];
-      const preview = document.getElementById('mode-preview');
-      const previewContent = document.getElementById('mode-preview-content');
-
-      function setMode(mode) {
-        const config = MODE_CONTENT[mode];
-        if (!config) return;
-
-        buttons.forEach((btn) => {
-          btn.classList.toggle('is-active', btn.dataset.mode === mode);
-        });
-
-        preview.classList.remove('mode-matrix', 'mode-vitals', 'mode-mission', 'mode-starship', 'mode-reactor');
-        preview.classList.add(config.className);
-        previewContent.innerHTML = config.html;
-      }
-
-      buttons.forEach((button) => {
-        button.addEventListener('mouseenter', () => setMode(button.dataset.mode));
-        button.addEventListener('focus', () => setMode(button.dataset.mode));
-        button.addEventListener('click', () => setMode(button.dataset.mode));
-      });
-
-      const heroPulse = document.querySelector('.hero-pulse-text');
-      const scrollHeader = document.getElementById('scroll-header');
-      const heroSection = document.getElementById('hero-section');
-
-      function updateScrollEffects() {
-        const y = window.scrollY || 0;
-
-        if (heroPulse) {
-          const pulse = Math.min(1, y / 280); // more obvious, tied directly to scroll depth
-          heroPulse.style.setProperty('--pulse', pulse.toFixed(3));
-        }
-
-        if (scrollHeader && heroSection) {
-          const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
-          const passedHero = y > heroBottom - 220;
-          scrollHeader.classList.toggle('is-visible', passedHero);
-          scrollHeader.setAttribute('aria-hidden', passedHero ? 'false' : 'true');
-        }
-      }
-
-      window.addEventListener('scroll', updateScrollEffects, { passive: true });
-      window.addEventListener('resize', updateScrollEffects);
-      updateScrollEffects();
-
-      setMode('matrix');
-    </script>
+    <script src="/app.js"></script>
   </body>
 </html>

@@ -32,8 +32,10 @@ const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.dmg': 'application/x-apple-diskimage',
   '.html': 'text/html; charset=utf-8',
+  '.ico': 'image/x-icon',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
   '.sha256': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
 };
