@@ -44,9 +44,10 @@
       </div>
       <div class="offer">
         <div class="actions">
-          <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> Coming soon</button>
+          <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Coming soon</span></button>
           <a class="try" href="#demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Try the alert</a>
         </div>
+        <p class="promo-note" data-details hidden></p>
         <p class="terms">For Mac <span>·</span> Apple silicon <span>·</span> macOS 13+</p>
       </div>
     </section>
@@ -184,7 +185,7 @@
     <section class="closer" aria-label="Get Battery SOS">
       <div class="wrap">
         <h2>Still reading? <br>Check your battery.</h2>
-        <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> Coming soon</button>
+        <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Coming soon</span></button>
       </div>
     </section>
   </main>
@@ -202,10 +203,12 @@
     <form method="dialog"><button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></form>
     <img width="60" height="60" src="assets/battery.svg" alt="">
     <h2 id="offer-heading">Battery SOS for Mac</h2>
-    <p><b>Coming soon</b></p>
+    <p><b data-price>Coming soon</b></p>
+    <p data-details hidden></p>
     <p>Apple silicon MacBook · macOS 13 or later</p>
     <p id="offer-info">The Mac app isn’t available to download yet. Try Classic and Vitals right here in your browser.</p>
     <a href="#demo" class="pill primary" id="preview-instead">Try the alert</a>
   </dialog>
+  <template id="january-price"><s aria-hidden="true">$2.99</s> Free in January</template>
 </body>
 </html>

@@ -496,3 +496,12 @@ dialog .pill { font-size: 16px; padding: 13px 24px }
   :root { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+[data-price] s { text-decoration-thickness: .12em; margin-right: .18em; font-weight: 600 }
+.promo-note { margin-top: 20px; font-weight: 650; font-size: 16px; text-wrap: balance; line-height: 1.45 }
+.promo-note:not([hidden]) + .terms { margin-top: 6px }
+.actions { flex-wrap: wrap; row-gap: 8px }
+.try { white-space: nowrap }
+@media (max-width: 760px) {
+  .promo-note { max-width: 24em; margin-inline: auto; font-size: 14px }
+}

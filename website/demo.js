@@ -256,3 +256,22 @@ motion.addEventListener('change', animate);
 document.addEventListener('visibilitychange', () => document.hidden ? stop() : animate());
 window.addEventListener('pagehide', stop);
 setLevel();
+
+// Keep the launch offer on Eastern time, including tabs left open overnight.
+const offerEnds = Date.parse('2027-02-01T00:00:00-05:00');
+function refreshOffer() {
+  const remaining = offerEnds - Date.now();
+  for (const label of document.querySelectorAll('[data-price]')) {
+    label.replaceChildren(remaining > 0
+      ? document.querySelector('#january-price').content.cloneNode(true)
+      : 'Coming soon');
+  }
+  for (const details of document.querySelectorAll('[data-details]')) {
+    details.hidden = remaining <= 0;
+    details.textContent = remaining > 0
+      ? 'Download in January 2027 and keep it free. New buyers pay $2.99 starting February 1.'
+      : '';
+  }
+  if (remaining > 0) setTimeout(refreshOffer, Math.min(remaining, 2147483647));
+}
+refreshOffer();
