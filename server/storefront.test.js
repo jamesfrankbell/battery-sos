@@ -29,7 +29,10 @@ function fixture(t) {
       data={...session,status:'open',payment_status:'unpaid',url:'https://checkout.stripe.com/c/pay/example'};
     } else if(route==='checkout/sessions/'+id+'/expire') {
       state.expired++; data={status:'expired'};
-    } else if(route==='checkout/sessions/'+id) data=state.result;
+    } else if(route==='checkout/sessions/'+id) data=state.expired ? state.result : {
+      ...session,metadata:{sku:SKU,purpose:'preflight'},payment_status:'unpaid',
+      success_url:state.forms[0].success_url,
+    };
     else if(route==='webhook_endpoints') data={data:[{livemode:false,status:'enabled',url:'https://pay.batterysos.app/api/billing/webhook',enabled_events:['checkout.session.completed']}]};
     else throw Error(route);
     return {ok:true,json:async()=>data};
@@ -93,4 +96,20 @@ test('verified private storage rejects changed bytes',t=>{
   const {args}=fixture(t);
   fs.writeFileSync(path.join(args.dir,SHA+'.dmg'),'corrupt');
   assert.throws(()=>privateInstaller(args.dir).read(),/checksum/);
+});
+
+test('email failure retries on webhook and never blocks a paid download',async t=>{
+  const {store,state,id,args}=fixture(t);
+  await store.prepare();
+  state.now=START;
+  let tries=0;
+  const retry=createStore({...args,mail:()=>({provider:'http',send:async()=>{
+    tries++;
+    if(tries===1) throw Error('provider offline');
+  }})});
+  await retry.prepare();
+  await assert.rejects(retry.fulfill(id),/offline/);
+  assert.equal((await retry.download(id)).toString(),'verified');
+  await retry.fulfill(id);
+  assert.equal(tries,2);
 });

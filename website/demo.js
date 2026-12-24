@@ -1,4 +1,4 @@
-// Self-contained sales preview. No billing, downloads or device battery access.
+// The warning demo uses simulated battery levels.
 const find = selector => document.querySelector(selector);
 const machine = find('#machine');
 const warning = find('#warning');
@@ -257,26 +257,75 @@ document.addEventListener('visibilitychange', () => document.hidden ? stop() : a
 window.addEventListener('pagehide', stop);
 setLevel();
 
-// Keep the launch offer on Eastern time, including tabs left open overnight.
+// Server time controls checkout and the free file even when a Mac's clock is off.
 const offerEnds = Date.parse('2027-02-01T00:00:00-05:00');
+const instructions = find('#offer-info').textContent;
+const checkout = find('#checkout');
+const checkoutNote = find('#checkout-note');
+let offset = 0;
+let offerTimer;
 function refreshOffer() {
-  const remaining = offerEnds - Date.now();
-  const active = remaining > 0;
-  find('.nav-get').firstChild.textContent = active ? 'Download ' : 'Get for Mac ';
-  find('#download-mac').hidden = !active;
-  find('#release-info').hidden = !active;
-  if (!active) find('#offer-info').textContent = 'The free launch offer has ended. Purchases are not open yet. If you downloaded during the offer, your copy is yours to keep.';
+  clearTimeout(offerTimer);
+  const remaining = offerEnds - (Date.now() + offset);
+  const free = remaining > 0;
+  find('.nav-get').firstChild.textContent = free ? 'Download ' : 'Get for Mac ';
+  find('#download-mac').hidden = !free;
+  find('#release-info').hidden = !free;
+  checkout.hidden = free;
+  find('#offer-info').textContent = free ? instructions :
+    'All five modes are included. After payment, download the app here or use the private link sent to your email.';
   for (const label of document.querySelectorAll('[data-price]')) {
-    label.replaceChildren(remaining > 0
-      ? document.querySelector('#january-price').content.cloneNode(true)
-      : 'Get for Mac');
+    label.replaceChildren(free ? find('#january-price').content.cloneNode(true)
+      : label.closest('dialog') ? '$2.99 USD · One time' : 'Get for Mac · $2.99');
   }
   for (const details of document.querySelectorAll('[data-details]')) {
-    details.hidden = remaining <= 0;
-    details.textContent = remaining > 0
+    details.hidden = false;
+    details.textContent = free
       ? 'Free to keep if you download by January 31, 2027 (Eastern time). Then $2.99 for new buyers.'
-      : '';
+      : details.closest('dialog') ? 'Already got the free copy? It’s yours to keep.' : 'Pay once. No subscription or license key.';
   }
-  if (remaining > 0) setTimeout(refreshOffer, Math.min(remaining, 2147483647));
+  if (free) offerTimer = setTimeout(refreshOffer, Math.min(remaining, 2147483647));
 }
+async function syncOffer() {
+  refreshOffer();
+  try {
+    const response = await fetch('/api/mac/offer', { cache: 'no-store' });
+    const info = await response.json();
+    if (Number.isFinite(info.now)) offset = info.now - Date.now();
+    refreshOffer();
+  } catch { /* Local clock fallback. The server enforces the cutoff. */ }
+}
+function checkoutMessage(message) {
+  checkoutNote.hidden = false;
+  checkoutNote.textContent = message;
+}
+checkout.addEventListener('click', async () => {
+  checkout.disabled = true;
+  checkoutMessage('Opening secure checkout…');
+  try {
+    const response = await fetch('/api/mac/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+    const data = await response.json();
+    if (response.status === 409) {
+      await syncOffer();
+      checkoutMessage('The free download is still available.');
+    } else if (response.ok && new URL(data.url).origin === 'https://checkout.stripe.com') {
+      location.assign(data.url);
+      return;
+    } else throw Error('Unavailable');
+  } catch {
+    checkoutMessage('Checkout couldn’t open. Please try again or email support@batterysos.app.');
+  }
+  checkout.disabled = false;
+});
+window.addEventListener('pageshow', () => {
+  checkout.disabled = false;
+  checkoutNote.hidden = true;
+  syncOffer();
+  if (location.hash === '#cancelled') {
+    history.replaceState(null, '', location.pathname);
+    checkoutMessage('Checkout canceled. You haven’t been charged.');
+    if (!offer.open) offer.showModal();
+  }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncOffer(); });
 refreshOffer();

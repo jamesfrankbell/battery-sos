@@ -45,8 +45,8 @@ function createStore({ key, dir, mail, installer = privateInstaller(dir), reques
   let priceId;
   let preparing;
   const active = () => clock() >= START;
-  const ready = () => state.storage && state.durable && state.price && state.checkout;
-  const status = () => ({ ...state, ready: ready(), active: active(), amount, currency: 'usd', starts: START });
+  const ready = () => state.storage && state.durable && state.price && state.checkout && state.webhook && state.email;
+  const status = () => ({ ...state, ready: ready(), active: active(), now: clock(), amount, currency: 'usd', starts: START });
   async function stripe(route, form, idempotency) {
     const headers = { Authorization: 'Bearer ' + key, 'Stripe-Version': '2022-11-15' };
     if (idempotency) headers['Idempotency-Key'] = idempotency;
@@ -95,16 +95,27 @@ function createStore({ key, dir, mail, installer = privateInstaller(dir), reques
     fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
     state.durable = !live || fs.statSync(dir).dev !== fs.statSync(__dirname).dev;
     state.email = mail().provider === 'http';
+    state.restored = fs.existsSync(path.join(dir, SHA + '.dmg'));
     await installer.prepare();
     state.storage = true;
     priceId = await price();
     state.price = true;
     delete state.issue;
     // Never expose the readiness session to a browser or a buyer.
-    const marker = path.join(dir, 'verified-' + priceId);
+    const marker = path.join(dir, 'verified-v2-' + priceId);
     if (!fs.existsSync(marker)) {
       const check = await newSession(true);
-      const expired = await stripe('checkout/sessions/' + check.id + '/expire', {});
+      let loaded, expired;
+      try {
+        loaded = await retrieve(check.id);
+      } finally {
+        expired = await stripe('checkout/sessions/' + check.id + '/expire', {});
+      }
+      if (loaded.line_items?.data[0]?.price?.id !== priceId ||
+          loaded.success_url !== ORIGIN + '/purchase.html#{CHECKOUT_SESSION_ID}' ||
+          loaded.metadata?.purpose !== 'preflight' || loaded.payment_status !== 'unpaid') {
+        throw new Error('Checkout retrieval failed');
+      }
       if (expired.status !== 'expired') throw new Error('Checkout preflight failed');
       fs.writeFileSync(marker, 'expired', { mode: 0o600 });
     }
@@ -113,6 +124,7 @@ function createStore({ key, dir, mail, installer = privateInstaller(dir), reques
     state.webhook = endpoints.data.some(e => e.status === 'enabled' && e.livemode === live &&
       [ORIGIN, 'https://pay.batterysos.app'].some(base => e.url === base + '/api/billing/webhook') &&
       e.enabled_events.some(type => ['*','checkout.session.completed'].includes(type)));
+    if (!state.webhook) throw new Error('Checkout webhook unavailable');
   }
 
   function prepare() {
@@ -124,9 +136,12 @@ function createStore({ key, dir, mail, installer = privateInstaller(dir), reques
     installer.read();
     return (await newSession()).url;
   }
+  function retrieve(id) {
+    return stripe('checkout/sessions/' + id + '?expand[]=line_items&expand[]=payment_intent.latest_charge');
+  }
   async function paid(id) {
     if (!active() || !validId(id) || !priceId) return null;
-    const s = await stripe('checkout/sessions/' + id + '?expand[]=line_items&expand[]=payment_intent.latest_charge');
+    const s = await retrieve(id);
     const lines = s.line_items?.data;
     if (s.id !== id || s.livemode !== live || s.metadata?.sku !== SKU || s.metadata?.purpose !== 'download' ||
         s.mode !== 'payment' || s.status !== 'complete' || s.payment_status !== 'paid' ||

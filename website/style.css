@@ -513,3 +513,12 @@ dialog .pill { font-size: 16px; padding: 13px 24px }
   #offer img { width: 44px; height: 44px; margin-bottom: 10px }
   #offer-info { margin: 15px auto; padding: 12px 0 }
 }
+
+#checkout-note { margin: 18px auto; font-size: 15px; text-wrap: balance }
+#checkout:disabled { cursor: wait; opacity: .7 }
+.receipt { min-height: 100svh; display: grid; place-items: center; padding: 32px 18px; background: var(--sky) }
+.receipt main { max-width: 540px; text-align: center; background: var(--paper); border: 2px solid; border-radius: 28px; padding: clamp(24px,5vw,52px); box-shadow: 6px 6px var(--ink) }
+.receipt h1 { margin: 36px 0 18px; font: 800 clamp(34px,6vw,54px)/1 var(--display); letter-spacing: -.05em; text-wrap: balance }
+.receipt p { font-size: 17px; text-wrap: pretty; overflow-wrap: anywhere }
+.receipt .pill { margin: 25px 0; cursor: pointer }
+.receipt p:last-child { font-size: 14px; margin-top: 24px; color: #615b54 }
