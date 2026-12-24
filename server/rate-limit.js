@@ -5,6 +5,8 @@ const buckets = new Map();
 const overrides = new Map();
 
 const DEFAULTS = {
+  '/api/mac/checkout': { limit: 10, windowMs: 600000 },
+  '/api/mac/download': { limit: 40, windowMs: 600000 },
   '/api/billing/verify-license': { limit: 20, windowMs: 10 * 60 * 1000 },
   '/api/billing/recover': { limit: 5, windowMs: 15 * 60 * 1000 },
   '/api/billing/create-checkout-session': { limit: 10, windowMs: 10 * 60 * 1000 },

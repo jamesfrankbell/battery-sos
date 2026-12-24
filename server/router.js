@@ -1,8 +1,10 @@
+const { START, FILE } = require('./storefront');
 const fs = require('node:fs');
 const path = require('node:path');
 const { clientAddress } = require('./client-address');
 const { consumeRateLimit } = require('./rate-limit');
 const {
+  storefront,
   createCheckoutSession,
   finalizeCheckoutSession,
   getBillingAdminSummary,
@@ -122,6 +124,33 @@ function parseRawBody(req) {
 }
 
 async function handleApi(req, res, pathname) {
+  if (req.method === 'GET' && pathname === '/api/mac/offer') {
+    return sendJson(res, 200, storefront.status());
+  }
+  if (req.method === 'POST' && ['/api/mac/checkout','/api/mac/download'].includes(pathname)) {
+    if (enforceRateLimit(req, res, pathname)) return;
+    if (req.headers.origin && req.headers.origin !== 'https://batterysos.app') return sendError(res, 403, 'Invalid origin.');
+    if (!req.headers['content-type']?.startsWith('application/json')) return sendError(res, 415, 'JSON required.');
+    const body = await parseBody(req);
+    try {
+      if (pathname === '/api/mac/checkout') {
+        if (!storefront.status().active) return sendError(res, 409, 'The free offer is still active.');
+        const url = await storefront.checkout();
+        if (!url) return sendError(res, 503, 'Checkout temporarily unavailable.');
+        return sendJson(res, 200, { url });
+      }
+      const bytes = await storefront.download(body?.session);
+      if (!bytes) return sendError(res, 403, 'No completed payment found.');
+      res.writeHead(200, {
+        'content-type': 'application/x-apple-diskimage', 'content-length': bytes.length,
+        'content-disposition': 'attachment; filename="' + FILE + '"',
+        'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff',
+      });
+      return res.end(bytes);
+    } catch {
+      return sendError(res, 503, 'Temporarily unavailable. Please retry.');
+    }
+  }
   if (req.method === 'GET' && pathname === '/api/billing/status') {
     sendJson(res, 200, getBillingConfig());
     return;
@@ -279,7 +308,7 @@ function handleDownloads(res, pathname) {
   if (pathname !== '/downloads/battery-sos-macos.dmg' &&
       pathname !== '/downloads/battery-sos-macos.dmg.sha256') return false;
 
-  if (Date.now() >= Date.parse('2027-02-01T00:00:00-05:00')) {
+  if (Date.now() >= START) {
     sendError(res, 410, 'The free download period has ended.');
     return true;
   }

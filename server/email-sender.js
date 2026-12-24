@@ -27,9 +27,11 @@ function createEmailSender({ provider, fetchImpl, httpUrl, httpToken, from, onCo
           throw error;
         }
         const headers = { 'content-type': 'application/json' };
+        if (message.idempotencyKey) headers['Idempotency-Key'] = message.idempotencyKey;
         if (httpToken) headers.authorization = `Bearer ${httpToken}`;
         const response = await fetchFn(httpUrl, {
           method: 'POST',
+          signal: AbortSignal.timeout(10000),
           headers,
           body: JSON.stringify({
             from: message.from || senderFrom,

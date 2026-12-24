@@ -2,6 +2,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { createStore, SKU } = require('./storefront');
 const { createEmailSender } = require('./email-sender');
 const {
   privateKeyFromEnv,
@@ -115,6 +116,10 @@ let store = ensureBillingFile();
 function persist() {
   fs.writeFileSync(BILLING_FILE, JSON.stringify(store, null, 2), 'utf8');
 }
+
+const storefront = createStore({
+  key: STRIPE_SECRET_KEY, dir: path.join(DATA_DIR, 'mac-downloads'), mail: currentEmailSender,
+});
 
 function requireStripeConfig() {
   if (!STRIPE_SECRET_KEY || !STRIPE_PRICE_ID) {
@@ -247,7 +252,8 @@ async function finalizeCheckoutSession(sessionId) {
     return { ready: true, key: existing.key, message: 'License already issued.' };
   }
 
-  const session = await fetchCheckoutSessionById(cleanId);
+  const session = await fetchCheckoutSessionById(cleanId, CHECKOUT_FULFILLMENT_VERSION);
+  if (session.metadata?.sku === SKU) return { ready: false, message: 'Use the download link from your purchase.' };
   if (session.payment_status !== 'paid') {
     return { ready: false, message: `Payment status is ${session.payment_status || 'pending'}.` };
   }
@@ -413,6 +419,12 @@ async function handleStripeWebhook(rawBody, signatureHeader, nowMs = Date.now())
     const existingId = normalizeText(snapshot?.id);
     if (existingId && getLicenseBySessionId(existingId)) return { received: true };
     const session = await sessionForFulfillment(snapshot);
+    if (session?.metadata?.sku === SKU) {
+      if (session.metadata.purpose === 'download' && session.payment_status === 'paid') {
+        if (!await storefront.fulfill(session.id)) throw new Error('Download fulfillment pending');
+      }
+      return { received: true };
+    }
     if (session?.payment_status === 'paid') {
       issueLicenseForSession(session);
     }
@@ -731,6 +743,7 @@ function getDevEmailOutbox() {
 }
 
 module.exports = {
+  storefront,
   CHECKOUT_FULFILLMENT_VERSION,
   assertProductionConfig,
   createCheckoutSession,
