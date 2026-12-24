@@ -505,3 +505,11 @@ dialog .pill { font-size: 16px; padding: 13px 24px }
 @media (max-width: 760px) {
   .promo-note { max-width: 24em; margin-inline: auto; font-size: 14px }
 }
+#release-info { margin-top: 18px; font-size: 14px; color: #615b54 }
+#preview-instead { font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+#offer:has(#download-mac:not([hidden])) #offer-info { margin-bottom: 21px }
+@media (max-height: 700px) {
+  #offer { padding: 24px 20px }
+  #offer img { width: 44px; height: 44px; margin-bottom: 10px }
+  #offer-info { margin: 15px auto; padding: 12px 0 }
+}

@@ -27,7 +27,7 @@
     <nav aria-label="Main">
       <a class="nav-demo" href="#compare">How it works</a>
       <a href="#faq">FAQ</a>
-      <button class="nav-get" data-buy>Coming soon <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      <button class="nav-get" data-buy>Download <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
     </nav>
   </header>
 
@@ -44,7 +44,7 @@
       </div>
       <div class="offer">
         <div class="actions">
-          <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Coming soon</span></button>
+          <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Download</span></button>
           <a class="try" href="#demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Try the alert</a>
         </div>
         <p class="promo-note" data-details hidden></p>
@@ -168,6 +168,10 @@
           <p>Choose <b>Mute Sound Effects</b> in Settings. The warning still appears on every display, so it may show up during screen sharing. Hit Esc or click Dismiss to get back to your meeting.</p>
         </details>
         <details>
+          <summary>Which modes are included?</summary>
+          <p>All five come with the app. Try Classic and Vitals on this page, then explore Self-Destruct, Game Over and Matrix on your Mac under Mode. Choose Settings → Preview Warning to see one in action.</p>
+        </details>
+        <details>
           <summary>How do I set it up?</summary>
           <p>Open Battery SOS and click the battery with an exclamation mark in your menu bar. Pick a warning percentage and a mode. Turn on <b>Start at Login</b> to keep it running after a restart.</p>
         </details>
@@ -185,7 +189,7 @@
     <section class="closer" aria-label="Get Battery SOS">
       <div class="wrap">
         <h2>Still reading? <br>Check your battery.</h2>
-        <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Coming soon</span></button>
+        <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Download</span></button>
       </div>
     </section>
   </main>
@@ -203,12 +207,14 @@
     <form method="dialog"><button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></form>
     <img width="60" height="60" src="assets/battery.svg" alt="">
     <h2 id="offer-heading">Battery SOS for Mac</h2>
-    <p><b data-price>Coming soon</b></p>
+    <p><b data-price>Download</b></p>
     <p data-details hidden></p>
     <p>Apple silicon MacBook · macOS 13 or later</p>
-    <p id="offer-info">The Mac app isn’t available to download yet. Try Classic and Vitals right here in your browser.</p>
-    <a href="#demo" class="pill primary" id="preview-instead">Try the alert</a>
+    <p id="offer-info">Open the disk image, drag Battery SOS into Applications, then open it. Look for the battery with an exclamation mark in your menu bar.</p>
+    <a class="pill primary" id="download-mac" href="/downloads/battery-sos-macos.dmg" download>Download for Mac</a>
+    <p id="release-info">Version 1.8.0 · <a href="/downloads/battery-sos-macos.dmg.sha256"><u>SHA-256</u></a></p>
+    <p><a href="#demo" id="preview-instead">Try the alert</a></p>
   </dialog>
-  <template id="january-price"><s aria-hidden="true">$2.99</s> Free in January</template>
+  <template id="january-price"><s aria-hidden="true">$2.99</s> Download free</template>
 </body>
 </html>

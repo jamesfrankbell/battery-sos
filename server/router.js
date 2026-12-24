@@ -26,7 +26,7 @@ const {
 } = require('./store');
 
 const CLIENT_DIR = path.resolve(__dirname, '..', 'website');
-const DOWNLOADS_DIR = path.resolve(__dirname, '..', 'mac', 'dist');
+const RELEASE_URL = 'https://github.com/jamesfrankbell/battery-sos/releases/download/v1.8.0/';
 
 const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
@@ -275,33 +275,19 @@ function handleBillingPage(res, requestUrl) {
   return false;
 }
 
-function resolveDownloadFile(pathname) {
-  if (pathname === '/downloads/battery-sos-macos.dmg') {
-    return path.join(DOWNLOADS_DIR, 'battery-sos-macos.dmg');
-  }
-
-  if (pathname === '/downloads/battery-sos-macos.dmg.sha256') {
-    return path.join(DOWNLOADS_DIR, 'battery-sos-macos.dmg.sha256');
-  }
-
-  return null;
-}
-
 function handleDownloads(res, pathname) {
-  const filePath = resolveDownloadFile(pathname);
-  if (!filePath) return false;
+  if (pathname !== '/downloads/battery-sos-macos.dmg' &&
+      pathname !== '/downloads/battery-sos-macos.dmg.sha256') return false;
 
-  if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
-    sendError(res, 404, 'Download not found.');
+  if (Date.now() >= Date.parse('2027-02-01T00:00:00-05:00')) {
+    sendError(res, 410, 'The free download period has ended.');
     return true;
   }
-
-  const downloadName = path.basename(filePath);
-  sendFile(res, filePath, {
-    'content-disposition': `attachment; filename="${downloadName}"`,
-    'x-content-type-options': 'nosniff',
-    'cache-control': 'public, max-age=300',
+  res.writeHead(302, {
+    'location': RELEASE_URL + path.basename(pathname),
+    'cache-control': 'no-store',
   });
+  res.end();
   return true;
 }
 

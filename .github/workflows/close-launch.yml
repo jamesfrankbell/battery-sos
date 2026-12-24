@@ -1,0 +1,20 @@
+name: Close the Battery SOS launch download
+on:
+  schedule:
+    # The website itself enforces the exact cutoff. Retry if GitHub delays a run.
+    - cron: '5 5,8,14 1,2 2 *'
+permissions:
+  contents: write
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Return the January 2027 release to draft without deleting its assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ "$(date -u +%Y)" != 2027 ] || [ "$(date -u +%s)" -lt "$(date -u -d '2027-02-01 05:00:00' +%s)" ]; then exit 0; fi
+          if [ "$(gh release view v1.8.0 -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false ]; then
+            gh release edit v1.8.0 -R "$GITHUB_REPOSITORY" --draft=true
+          fi

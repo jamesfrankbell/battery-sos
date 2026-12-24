@@ -261,15 +261,20 @@ setLevel();
 const offerEnds = Date.parse('2027-02-01T00:00:00-05:00');
 function refreshOffer() {
   const remaining = offerEnds - Date.now();
+  const active = remaining > 0;
+  find('.nav-get').firstChild.textContent = active ? 'Download ' : 'Get for Mac ';
+  find('#download-mac').hidden = !active;
+  find('#release-info').hidden = !active;
+  if (!active) find('#offer-info').textContent = 'The free launch offer has ended. Purchases are not open yet. If you downloaded during the offer, your copy is yours to keep.';
   for (const label of document.querySelectorAll('[data-price]')) {
     label.replaceChildren(remaining > 0
       ? document.querySelector('#january-price').content.cloneNode(true)
-      : 'Coming soon');
+      : 'Get for Mac');
   }
   for (const details of document.querySelectorAll('[data-details]')) {
     details.hidden = remaining <= 0;
     details.textContent = remaining > 0
-      ? 'Download in January 2027 and keep it free. New buyers pay $2.99 starting February 1.'
+      ? 'Free to keep if you download by January 31, 2027 (Eastern time). Then $2.99 for new buyers.'
       : '';
   }
   if (remaining > 0) setTimeout(refreshOffer, Math.min(remaining, 2147483647));
