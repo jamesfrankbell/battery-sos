@@ -34,6 +34,46 @@ let previousFrame = 0;
 const vitals = () => machine.dataset.mode === 'vitals';
 const isWarning = () => machine.dataset.state === 'warning';
 
+const scene = find('#scene');
+const custom = () => ['mission','arcade','matrix'].includes(machine.dataset.mode);
+const sceneLengths = {mission: 24, arcade: 16, matrix: 12};
+const clips = new Map();
+let bonusFrame = 0;
+
+// Short effects from the app. Load only once sound is requested.
+function effect(name) {
+  const output = volume;
+  if (!clips.has(name)) {
+    clips.set(name, fetch('assets/' + name + '.wav')
+      .then(r => r.arrayBuffer()).then(bytes => audio.decodeAudioData(bytes)));
+  }
+  clips.get(name).then(buffer => {
+    if (volume !== output || !output) return;
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    const gain = audio.createGain();
+    gain.gain.value = .55;
+    source.connect(gain).connect(output);
+    source.start();
+  }).catch(() => {
+    clips.delete(name);
+    if (output === volume) silence();
+  });
+}
+function sceneSignal(t) {
+  if (t < nextSignal) return;
+  if (machine.dataset.mode === 'mission') {
+    effect(nextSignal ? 'tick' : 'scan');
+    nextSignal = nextSignal ? t + (t < 17 ? 1 : .4) : 8;
+  } else if (machine.dataset.mode === 'matrix') {
+    effect('keys');
+    nextSignal += 2;
+  } else {
+    effect(nextSignal ? 'blip' : 'coin');
+    nextSignal++;
+  }
+}
+
 function setLevel() {
   const n = level.valueAsNumber;
   const pct = n + '%';
@@ -100,10 +140,12 @@ function draw(now) {
   if (now - previousFrame >= 1000 / 30) {
     previousFrame = now;
     if (!motion.matches) {
+      if (custom()) scenes.draw(machine.dataset.mode, t, false);
       if (vitals()) renderTrace(t);
       sampleTime(t);
     }
-    if (volume) {
+    if (volume && custom()) sceneSignal(t);
+    else if (volume) {
       const beat = Math.floor(vitals() ? cycles(t) : t / 2);
       if (beat >= nextSignal) {
         signal();
@@ -113,17 +155,19 @@ function draw(now) {
   }
   // The website plays a short sample. The actual app warns until dismissed or plugged in.
   if (t >= 10) silence();
-  const duration = vitals() ? 10 : 4.65;
+  const duration = sceneLengths[machine.dataset.mode] || (vitals() ? 10 : 4.65);
   if (volume || (!motion.matches && t < duration)) frame = requestAnimationFrame(draw);
 }
 function stop() {
   cancelAnimationFrame(frame);
+  cancelAnimationFrame(bonusFrame);
   machine.classList.remove('playing');
   expanded.classList.remove('playing');
   silence();
 }
 function animate() {
   cancelAnimationFrame(frame);
+  cancelAnimationFrame(bonusFrame);
   const host = expanded.open ? expanded : machine;
   host.classList.remove('playing');
   if ((!visible && !expanded.open) || !isWarning() || document.hidden || offer.open) return stop();
@@ -133,8 +177,9 @@ function animate() {
     volume.connect(audio.destination);
   }
   sampleTime(0);
+  if (custom()) scenes.draw(machine.dataset.mode, 0, motion.matches);
   if (vitals()) renderTrace(3);
-  if (!motion.matches && !vitals()) {
+  if (!motion.matches && !vitals() && !custom()) {
     // Restart the short pulse even when Replay is clicked mid-animation.
     void warning.offsetWidth;
     host.classList.add('playing');
@@ -147,13 +192,15 @@ function animate() {
 function showWarning() {
   machine.dataset.state = 'warning';
   warning.hidden = false;
+  scene.hidden = !custom();
+  warning.classList.toggle('illustrated', custom());
   sound.hidden = false;
   expand.hidden = false;
   plug.querySelector('use').setAttribute('href', '#plug');
   plug.querySelector('span').textContent = 'Plug it in';
   find('.plea').textContent = vitals() ? 'I need a charger, stat.' : 'Plug me in or I’m gonna die.';
   setLevel();
-  result.textContent = (vitals() ? 'Vitals' : 'Classic') + ' warning at ' + level.value + ' percent.';
+  result.textContent = find('.switch [aria-pressed=true]').textContent.trim() + ' warning at ' + level.value + ' percent.';
   animate();
 }
 function clearWarning(charging) {
@@ -195,7 +242,21 @@ sound.addEventListener('click', () => {
     sound.disabled = true;
   }
 });
-plug.addEventListener('click', () => isWarning() ? clearWarning(true) : showWarning());
+plug.addEventListener('click', () => {
+  if (!isWarning()) return showWarning();
+  if (machine.dataset.mode !== 'arcade') return clearWarning(true);
+  stop();
+  const start = performance.now();
+  const age = (start - startedAt) / 1000;
+  result.textContent = 'Charger connected. Extra life!';
+  function reward(now) {
+    const elapsed = (now - start) / 1000;
+    if (elapsed >= 1.45) return clearWarning(true);
+    scenes.draw('arcade', age, motion.matches, motion.matches ? 1 : elapsed);
+    bonusFrame = requestAnimationFrame(reward);
+  }
+  reward(start);
+});
 expand.addEventListener('click', () => {
   expanded.dataset.mode = machine.dataset.mode;
   expanded.querySelector('.preview-window').append(warning);
@@ -205,12 +266,16 @@ expand.addEventListener('click', () => {
 expanded.addEventListener('close', () => {
   stop();
   display.append(warning);
-  sampleTime(0);
+  animate();
   expand.focus({ preventScroll: true });
 });
 for (const button of modes) {
   button.addEventListener('click', () => {
     machine.dataset.mode = button.dataset.mode;
+    if (!visible) {
+      machine.scrollIntoView({block:'center',behavior:'instant'});
+      visible = true;
+    }
     for (const option of modes) option.setAttribute('aria-pressed', String(option === button));
     showWarning();
   });
@@ -226,9 +291,9 @@ for (const button of warning.querySelectorAll('button')) {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !offer.open && !expanded.open && visible && isWarning()) clearWarning(false);
 });
-for (const buy of document.querySelectorAll('[data-buy]')) {
-  buy.setAttribute('aria-haspopup', 'dialog');
-  buy.addEventListener('click', () => {
+for (const getButton of document.querySelectorAll('[data-get]')) {
+  getButton.setAttribute('aria-haspopup', 'dialog');
+  getButton.addEventListener('click', () => {
     stop();
     offer.showModal();
   });
@@ -256,76 +321,3 @@ motion.addEventListener('change', animate);
 document.addEventListener('visibilitychange', () => document.hidden ? stop() : animate());
 window.addEventListener('pagehide', stop);
 setLevel();
-
-// Server time controls checkout and the free file even when a Mac's clock is off.
-const offerEnds = Date.parse('2027-02-01T00:00:00-05:00');
-const instructions = find('#offer-info').textContent;
-const checkout = find('#checkout');
-const checkoutNote = find('#checkout-note');
-let offset = 0;
-let offerTimer;
-function refreshOffer() {
-  clearTimeout(offerTimer);
-  const remaining = offerEnds - (Date.now() + offset);
-  const free = remaining > 0;
-  find('.nav-get').firstChild.textContent = free ? 'Download ' : 'Get for Mac ';
-  find('#download-mac').hidden = !free;
-  find('#release-info').hidden = !free;
-  checkout.hidden = free;
-  find('#offer-info').textContent = free ? instructions :
-    'All five modes are included. After payment, download the app here or use the private link sent to your email.';
-  for (const label of document.querySelectorAll('[data-price]')) {
-    label.replaceChildren(free ? find('#january-price').content.cloneNode(true)
-      : label.closest('dialog') ? '$2.99 USD · One time' : 'Get for Mac · $2.99');
-  }
-  for (const details of document.querySelectorAll('[data-details]')) {
-    details.hidden = false;
-    details.textContent = free
-      ? 'Free to keep if you download by January 31, 2027 (Eastern time). Then $2.99 for new buyers.'
-      : details.closest('dialog') ? 'Already got the free copy? It’s yours to keep.' : 'Pay once. No subscription or license key.';
-  }
-  if (free) offerTimer = setTimeout(refreshOffer, Math.min(remaining, 2147483647));
-}
-async function syncOffer() {
-  refreshOffer();
-  try {
-    const response = await fetch('/api/mac/offer', { cache: 'no-store' });
-    const info = await response.json();
-    if (Number.isFinite(info.now)) offset = info.now - Date.now();
-    refreshOffer();
-  } catch { /* Local clock fallback. The server enforces the cutoff. */ }
-}
-function checkoutMessage(message) {
-  checkoutNote.hidden = false;
-  checkoutNote.textContent = message;
-}
-checkout.addEventListener('click', async () => {
-  checkout.disabled = true;
-  checkoutMessage('Opening secure checkout…');
-  try {
-    const response = await fetch('/api/mac/checkout', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
-    const data = await response.json();
-    if (response.status === 409) {
-      await syncOffer();
-      checkoutMessage('The free download is still available.');
-    } else if (response.ok && new URL(data.url).origin === 'https://checkout.stripe.com') {
-      location.assign(data.url);
-      return;
-    } else throw Error('Unavailable');
-  } catch {
-    checkoutMessage('Checkout couldn’t open. Please try again or email support@batterysos.app.');
-  }
-  checkout.disabled = false;
-});
-window.addEventListener('pageshow', () => {
-  checkout.disabled = false;
-  checkoutNote.hidden = true;
-  syncOffer();
-  if (location.hash === '#cancelled') {
-    history.replaceState(null, '', location.pathname);
-    checkoutMessage('Checkout canceled. You haven’t been charged.');
-    if (!offer.open) offer.showModal();
-  }
-});
-document.addEventListener('visibilitychange', () => { if (!document.hidden) syncOffer(); });
-refreshOffer();

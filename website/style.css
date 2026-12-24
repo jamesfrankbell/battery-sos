@@ -295,7 +295,7 @@ h2 { font-size: clamp(40px, 4.22vw, 60px) }
 .scale { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-top: -2px }
 #distance { transform: rotate(-2deg); font-size: clamp(24px, 2.2vw, 32px); margin-top: 10px; color: #234967 }
 
-/* Practical answers and the second opportunity to buy. */
+/* Practical answers and download link. */
 .faq { padding-block: clamp(82px, 8.5vw, 128px); display: grid; grid-template-columns: 42% 52%; justify-content: space-between }
 .faq h2 { margin-top: 14px }
 .hand { font-size: clamp(32px, 3.25vw, 46px); margin-top: 8px }
@@ -497,7 +497,6 @@ dialog .pill { font-size: 16px; padding: 13px 24px }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
 
-[data-price] s { text-decoration-thickness: .12em; margin-right: .18em; font-weight: 600 }
 .promo-note { margin-top: 20px; font-weight: 650; font-size: 16px; text-wrap: balance; line-height: 1.45 }
 .promo-note:not([hidden]) + .terms { margin-top: 6px }
 .actions { flex-wrap: wrap; row-gap: 8px }
@@ -514,11 +513,37 @@ dialog .pill { font-size: 16px; padding: 13px 24px }
   #offer-info { margin: 15px auto; padding: 12px 0 }
 }
 
-#checkout-note { margin: 18px auto; font-size: 15px; text-wrap: balance }
-#checkout:disabled { cursor: wait; opacity: .7 }
-.receipt { min-height: 100svh; display: grid; place-items: center; padding: 32px 18px; background: var(--sky) }
-.receipt main { max-width: 540px; text-align: center; background: var(--paper); border: 2px solid; border-radius: 28px; padding: clamp(24px,5vw,52px); box-shadow: 6px 6px var(--ink) }
-.receipt h1 { margin: 36px 0 18px; font: 800 clamp(34px,6vw,54px)/1 var(--display); letter-spacing: -.05em; text-wrap: balance }
-.receipt p { font-size: 17px; text-wrap: pretty; overflow-wrap: anywhere }
-.receipt .pill { margin: 25px 0; cursor: pointer }
-.receipt p:last-child { font-size: 14px; margin-top: 24px; color: #615b54 }
+/* Choose a warning, then interact with it inside the laptop or full screen. */
+.switch {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  border-radius: 23px; gap: 4px; padding: 5px;
+}
+.switch button {
+  font-size: clamp(14px,1.23vw,17px); border-radius: 17px; min-height: 43px;
+  padding: 9px 3px; gap: 7px; white-space: nowrap;
+}
+.switch button:last-child { grid-column: 1 / -1 }
+.switch .icon { width: 1.23em; height: 1.23em; stroke-width: 1.9 }
+.switch [aria-pressed=false]:hover { background: #f6e9d6 }
+.switch [aria-pressed=true] .icon { color: #ffe188 }
+#scene { top: 50%; width: 100%; height: 100%; object-fit: contain }
+.illustrated.warning { background: #070829; text-shadow: none }
+.illustrated.warning::before, .illustrated .wordmark, .illustrated .plea, .illustrated .estimate { display: none }
+.illustrated .percent, #expanded .illustrated .percent {
+  top: 11%; font: 750 4cqw/1 "DM Sans", sans-serif; letter-spacing: -.03em;
+}
+.illustrated .percent::after { content: " battery" }
+.illustrated .dismiss { top: 89%; border: 1px solid #ffffff70; background: #ffffff18 }
+.illustrated .close-alert { z-index: 1 }
+#expanded:is([data-mode=mission],[data-mode=matrix],[data-mode=arcade])::before { opacity: 1; background: #06070b }
+#expanded:has(.illustrated) .preview-window { width: min(100vw, 140dvh); height: min(87dvh, 63vw) }
+#expanded:has(.illustrated) .preview-label { top: 2% }
+#expanded .illustrated .dismiss { min-height: 26px; padding-block: .25em }
+#expanded .illustrated .close-alert { top: 11%; left: 8%; width: clamp(26px,5cqw,50px); height: clamp(26px,5cqw,50px) }
+@media (max-width: 400px), (min-width:761px) and (max-width:860px) {
+  .switch button { font-size: 13px; gap: 4px }
+}
+@media (max-width: 360px) {
+  .switch button { font-size: 12px }
+  .hero .pill .icon { display: none }
+}

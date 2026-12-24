@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9ed">
   <title>Battery SOS for Mac — A low battery warning you’ll actually notice</title>
-  <meta name="description" content="A tiny Mac menu bar app that turns a low battery into a full-screen cry for help. Pick your percentage and try the Classic and Vitals warnings.">
+  <meta name="description" content="A tiny Mac menu bar app that turns a low battery into a full-screen cry for help. Try all five warnings. Free for life.">
   <link rel="icon" href="assets/battery.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="scenes.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
 <body id="top">
@@ -27,7 +28,7 @@
     <nav aria-label="Main">
       <a class="nav-demo" href="#compare">How it works</a>
       <a href="#faq">FAQ</a>
-      <button class="nav-get" data-buy>Download <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      <button class="nav-get" data-get>Download <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
     </nav>
   </header>
 
@@ -44,10 +45,10 @@
       </div>
       <div class="offer">
         <div class="actions">
-          <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Download</span></button>
+          <button class="pill primary" data-get><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span>Download for Mac</span></button>
           <a class="try" href="#demo"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Try the alert</a>
         </div>
-        <p class="promo-note" data-details hidden></p>
+        <p class="promo-note">Free for life. All five modes included.</p>
         <p class="terms">For Mac <span>·</span> Apple silicon <span>·</span> macOS 13+</p>
       </div>
     </section>
@@ -92,7 +93,7 @@
       <div class="wrap studio">
         <div class="intro">
           <h2 id="demo-heading">Pick your panic.<svg aria-hidden="true" class="rays"><use href="#rays"/></svg></h2>
-          <p>Set your warning level in the menu bar. When it hits, the alert fills every display. Plug in or press Esc and it’s gone.</p>
+          <p>Pick a mode and set your warning level. Tap “Plug it in” to see what happens when you rescue your Mac.</p>
         </div>
         <div class="machine" id="machine" data-mode="classic" data-state="warning">
           <div class="bezel">
@@ -113,6 +114,7 @@
                 </div>
               </div>
               <div class="warning" id="warning" role="group" aria-label="Simulated battery warning">
+                <canvas id="scene" width="1200" height="720" hidden aria-hidden="true"></canvas>
                 <button class="close-alert" aria-label="Close simulated warning"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
                 <img class="wordmark" src="assets/alert-wordmark.png" width="1754" height="305" alt="Battery SOS">
                 <strong class="percent">1%</strong>
@@ -144,6 +146,9 @@
           <div role="group" aria-label="Alert mode" class="switch">
             <button aria-pressed="true" data-mode="classic"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 3 14h8l-1 8 11-13h-8Z"/></svg>Classic</button>
             <button aria-pressed="false" data-mode="vitals"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 3-9h6"/></svg>Vitals</button>
+            <button aria-pressed="false" data-mode="mission"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 8 4-4m2-4 2-2"/></svg>Self-Destruct</button>
+            <button aria-pressed="false" data-mode="arcade"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h10q3 0 4 5l1 7q-1 4-4 1l-3-3H9l-3 3q-3 3-4-1l1-7q1-5 4-5Z M6 10h4m-2-2v4m7-1h.5m2-2h.5"/></svg>Game Over</button>
+            <button aria-pressed="false" data-mode="matrix"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></svg>Matrix</button>
           </div>
           <label for="threshold">Warn me at <span aria-hidden="true" id="level">1%</span></label>
           <input type="range" min="1" max="10" value="1" step="1" id="threshold" aria-describedby="distance">
@@ -169,7 +174,7 @@
         </details>
         <details>
           <summary>Which modes are included?</summary>
-          <p>All five come with the app. Try Classic and Vitals on this page, then explore Self-Destruct, Game Over and Matrix on your Mac under Mode. Choose Settings → Preview Warning to see one in action.</p>
+          <p>Classic, Vitals, Self-Destruct, Game Over and Matrix are all free for life. <a href="#demo"><u>Try all five here</u></a> or open Mode on your Mac. Choose Settings → Preview Warning to see one in action.</p>
         </details>
         <details>
           <summary>How do I set it up?</summary>
@@ -189,7 +194,7 @@
     <section class="closer" aria-label="Get Battery SOS">
       <div class="wrap">
         <h2>Still reading? <br>Check your battery.</h2>
-        <button class="pill primary" data-buy><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span data-price>Download</span></button>
+        <button class="pill primary" data-get><svg class="icon" aria-hidden="true"><use href="#apple"/></svg> <span>Download for Mac</span></button>
       </div>
     </section>
   </main>
@@ -207,16 +212,12 @@
     <form method="dialog"><button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></form>
     <img width="60" height="60" src="assets/battery.svg" alt="">
     <h2 id="offer-heading">Battery SOS for Mac</h2>
-    <p><b data-price>Download</b></p>
-    <p data-details hidden></p>
+    <p><b>Free for life</b></p>
     <p>Apple silicon MacBook · macOS 13 or later</p>
     <p id="offer-info">Open the disk image, drag Battery SOS into Applications, then open it. Look for the battery with an exclamation mark in your menu bar.</p>
     <a class="pill primary" id="download-mac" href="/downloads/battery-sos-macos.dmg" download>Download for Mac</a>
-    <button type="button" class="pill primary" id="checkout" hidden>Pay $2.99 with Stripe</button>
-    <p role="status" id="checkout-note" hidden></p>
     <p id="release-info">Version 1.8.0 · <a href="/downloads/battery-sos-macos.dmg.sha256"><u>SHA-256</u></a></p>
     <p><a href="#demo" id="preview-instead">Try the alert</a></p>
   </dialog>
-  <template id="january-price"><s aria-hidden="true">$2.99</s> Download free</template>
 </body>
 </html>
